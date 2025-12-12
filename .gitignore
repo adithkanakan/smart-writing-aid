@@ -1,0 +1,50 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ---- Virtual environment ----
+venv/
+env/
+
+# ---- Model cache ----
+*.bin
+*.ckpt
+*.pt
+models/
+checkpoints/
+huggingface/
+whisper/
+
+# ---- Tesseract and FFmpeg ----
+tesseract/
+ffmpeg/
+*.exe
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Datasets ----
+datasets/
+synthetic_data/
+
+# ---- Large files ----
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# ---- Logs ----
+*.log
+
+# ---- System files ----
+.DS_Store
+Thumbs.db
+
+# ---- VSCode ----
+.vscode/
+
+# ---- Build ----
+dist/
+build/

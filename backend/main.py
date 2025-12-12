@@ -10,6 +10,7 @@ from backend.models_inference.text_corrector import correct_text
 from backend.models_inference.htr import ocr_image
 from backend.models_inference.handwriting_quality import compute_handwriting_score
 from backend.models_inference.speech_to_text import transcribe_audio
+from backend.models_inference.error_profiler import profile_dysgraphia_errors
 
 
 app = FastAPI(title="Smart Writing Aid API")
@@ -22,6 +23,9 @@ def root():
 
 class TextRequest(BaseModel):
     text: str
+
+class ErrorProfileRequest(BaseModel):
+    original: str
 
 
 @app.post("/correct_text")
@@ -47,4 +51,18 @@ async def speech_to_text(file: UploadFile = File(...)):
     result = transcribe_audio(audio_bytes)
     return result
 
+@app.post("/error_profile")
+def error_profile_endpoint(req: ErrorProfileRequest):
+    # 1) Generate corrected text using the existing correct_text function
+    corrected_text = correct_text(req.original)
+
+    # 2) Run the dysgraphia profiler on original vs corrected
+    profile = profile_dysgraphia_errors(req.original, corrected_text)
+
+    # 3) Return both corrected text and the profile
+    return {
+        "original": req.original,
+        "corrected": corrected_text,
+        "profile": profile
+    }
 
