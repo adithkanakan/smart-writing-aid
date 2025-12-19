@@ -11,11 +11,17 @@ from backend.models_inference.htr import ocr_image
 from backend.models_inference.handwriting_quality import compute_handwriting_score
 from backend.models_inference.speech_to_text import transcribe_audio
 from backend.models_inference.error_profiler import profile_dysgraphia_errors
+from backend.routes.speech_to_text_routes import router as speech_to_text_router
+from backend.routes.feedback_routes import router as feedback_router
+from backend.routes.free_writing_routes import router as free_writing_router
+from backend.routes.learning_mode_routes import router as learning_mode_router
 
 
 app = FastAPI(title="Smart Writing Aid API")
-
-
+app.include_router(feedback_router)
+app.include_router(speech_to_text_router)
+app.include_router(free_writing_router)
+app.include_router(learning_mode_router)
 @app.get("/")
 def root():
     return {"message": "Smart Writing Aid API is running"}
